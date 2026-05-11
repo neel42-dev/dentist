@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#050505]">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Precision & Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        tailwind.config = { theme: { extend: {
+            fontFamily: { serif:['Cormorant Garamond','serif'], sans:['Montserrat','sans-serif'] },
+            colors: { gold:{DEFAULT:'#D4AF37',light:'#F3E5AB',dark:'#AA8C2C'}, obsidian:'#050505', surface:'#121212', surface_light:'#1a1a1a' }
+        }}}
+    </script>
+    <style>
+        #webgl-canvas { position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:1; touch-action:none; }
+        .overlay-content { position:relative; z-index:10; pointer-events:none; }
+        .overlay-content a,.overlay-content button { pointer-events:auto; }
+    </style>
+</head>
+<body class="bg-obsidian text-gray-200 font-sans antialiased overflow-hidden selection:bg-gold selection:text-obsidian">
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- LUMINA Preloader -->
+    <div class="preloader flex flex-col items-center justify-center fixed inset-0 z-[100] bg-obsidian">
+        <div class="preloader-text animated-logo-text font-serif text-3xl md:text-5xl tracking-[0.3em] uppercase select-none pointer-events-none">Lumina</div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 top-0 px-8 py-6 nav-header">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="premium_dental.html" class="font-serif text-2xl tracking-[0.15em] text-white uppercase select-none pointer-events-none">Lumina</a>
+            <div class="hidden md:flex gap-12 text-sm tracking-[0.2em] uppercase font-light">
+                <a href="premium_dental.html" class="nav-link hover:text-gold transition-colors duration-500">Home</a>
+                <a href="services.html" class="nav-link hover:text-gold transition-colors duration-500">Services</a>
+                <a href="#" class="nav-link text-gold">Technology</a>
+                <a href="anatomy.html" class="nav-link hover:text-gold transition-colors duration-500">Anatomy</a>
+                <a href="consultation.html" class="nav-link hover:text-gold transition-colors duration-500">Consultation</a>
+            </div>
+            <a href="consultation.html" class="hidden md:block text-xs tracking-[0.2em] uppercase border border-gold/50 px-6 py-3 rounded-full hover:bg-gold hover:text-obsidian transition-all duration-500">Book Now</a>
+            <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay">
+        <a href="premium_dental.html" class="mobile-nav-link">Home</a>
+        <a href="services.html" class="mobile-nav-link">Services</a>
+        <a href="technology.html" class="mobile-nav-link active-link">Technology</a>
+        <a href="anatomy.html" class="mobile-nav-link">Anatomy</a>
+        <a href="consultation.html" class="mobile-nav-link">Consultation</a>
+        <div class="mobile-nav-divider"></div>
+        <a href="consultation.html" class="mobile-nav-cta text-xs tracking-[0.3em] uppercase border border-gold/50 px-8 py-4 rounded-full text-gold">Book Now</a>
+    </div>
+
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Overlay Text -->
+    <div class="overlay-content fixed inset-0 flex items-center justify-center">
+        <div class="text-center px-6 max-w-4xl mx-auto">
+            <span class="block font-sans text-[10px] md:text-xs tracking-[0.5em] uppercase text-gold/80 mb-6">Digital Smile Design</span>
+            <h1 class="font-serif text-5xl md:text-8xl text-white font-light leading-[1.05] mb-8">Your Smile,<br/><span class="italic text-gold">Engineered</span></h1>
+            <p class="font-sans text-white/50 font-light text-base md:text-lg leading-relaxed max-w-xl mx-auto mb-12">Precision meets artistry in every curve. Move your cursor to sculpt light across the wave.</p>
+            <a href="consultation.html" class="inline-block border border-gold/40 rounded-full px-12 py-5 uppercase tracking-[0.3em] text-xs text-gold hover:bg-gold hover:text-obsidian transition-all duration-500">Begin Your Journey</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        // === CURSOR ===
+        const cursorDot=document.querySelector('.cursor-dot'), cursorOutline=document.querySelector('.cursor-outline');
+        let mX=innerWidth/2,mY=innerHeight/2,oX=mX,oY=mY;
+        addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;cursorDot.style.transform=`translate(${mX}px,${mY}px)`;});
+        (function aC(){oX+=(mX-oX)*.15;oY+=(mY-oY)*.15;cursorOutline.style.transform=`translate(${oX}px,${oY}px)`;requestAnimationFrame(aC)})();
+        document.querySelectorAll('a,button').forEach(el=>{
+            el.addEventListener('mouseenter',()=>{cursorOutline.classList.add('hover');cursorDot.classList.add('hover')});
+            el.addEventListener('mouseleave',()=>{cursorOutline.classList.remove('hover');cursorDot.classList.remove('hover')});
+        });
+
+        // === PRELOADER ===
+        addEventListener('load',()=>{setTimeout(()=>{const p=document.querySelector('.preloader');p.style.transform='translateY(-100%)';p.style.transition='transform 1.2s cubic-bezier(0.77,0,0.175,1)';},2500);});
+
+        // === MOBILE MENU ===
+        const hb=document.querySelector('.hamburger'),mn=document.querySelector('.mobile-nav-overlay');
+        hb.addEventListener('click',()=>{hb.classList.toggle('active');mn.classList.toggle('open');document.body.style.overflow=mn.classList.contains('open')?'hidden':'';});
+
+        // === THREE.JS SCENE ===
+        const canvas=document.getElementById('webgl-canvas');
+        const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+        renderer.setSize(innerWidth,innerHeight);
+        renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+        const scene=new THREE.Scene();
+        const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,200);
+        camera.position.set(0,0,14);
+
+        let normX=0,normY=0;
+        addEventListener('mousemove',e=>{normX=(e.clientX/innerWidth)*2-1;normY=-(e.clientY/innerHeight)*2+1;});
+        addEventListener('touchmove',e=>{const t=e.touches[0];normX=(t.clientX/innerWidth)*2-1;normY=-(t.clientY/innerHeight)*2+1;},{passive:true});
+        addEventListener('touchstart',e=>{const t=e.touches[0];normX=(t.clientX/innerWidth)*2-1;normY=-(t.clientY/innerHeight)*2+1;},{passive:true});
+
+        // === UTILITY ===
+        function lerp(a,b,t){return a+(b-a)*t;}
+
+        // === RIBBON WAVE CREATOR ===
+        function createRibbon(config) {
+            const { width, height, segsX, segsY, colors, opacity, yOffset, zOffset, phaseOffset, speedMult, amplitudeMult } = config;
+            const geo = new THREE.PlaneGeometry(width, height, segsX, segsY);
+            const pos = geo.getAttribute('position');
+
+            // Store original X for each vertex (used in animation)
+            const origX = new Float32Array(pos.count);
+            const origY = new Float32Array(pos.count);
+            for (let i = 0; i < pos.count; i++) {
+                origX[i] = pos.getX(i);
+                origY[i] = pos.getY(i);
+            }
+
+            // Vertex colors — gradient across length
+            const colArr = new Float32Array(pos.count * 3);
+            const halfW = width / 2;
+            for (let i = 0; i < pos.count; i++) {
+                const x = origX[i];
+                const t = (x + halfW) / width; // 0..1
+
+                let r, g, b;
+                if (colors.length === 3) {
+                    if (t < 0.5) {
+                        const s = t / 0.5;
+                        r=lerp(colors[0][0],colors[1][0],s);
+                        g=lerp(colors[0][1],colors[1][1],s);
+                        b=lerp(colors[0][2],colors[1][2],s);
+                    } else {
+                        const s = (t-0.5)/0.5;
+                        r=lerp(colors[1][0],colors[2][0],s);
+                        g=lerp(colors[1][1],colors[2][1],s);
+                        b=lerp(colors[1][2],colors[2][2],s);
+                    }
+                } else {
+                    const s = t;
+                    r=lerp(colors[0][0],colors[1][0],s);
+                    g=lerp(colors[0][1],colors[1][1],s);
+                    b=lerp(colors[0][2],colors[1][2],s);
+                }
+                colArr[i*3]=r; colArr[i*3+1]=g; colArr[i*3+2]=b;
+            }
+            geo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
+
+            const mat = new THREE.MeshBasicMaterial({
+                vertexColors: true,
+                transparent: true,
+                opacity: opacity,
+                side: THREE.DoubleSide,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+            });
+
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.position.y = yOffset || 0;
+            mesh.position.z = zOffset || 0;
+            scene.add(mesh);
+
+            return { mesh, geo, pos, origX, origY, phaseOffset: phaseOffset||0, speedMult: speedMult||1, amplitudeMult: amplitudeMult||1 };
+        }
+
+        // Mint: [0.6, 0.89, 0.75]  Blue: [0.42, 0.64, 0.84]  Gold: [0.83, 0.69, 0.22]
+        const mint = [0.55, 0.88, 0.72];
+        const blue = [0.38, 0.58, 0.82];
+        const gold = [0.83, 0.69, 0.22];
+        const white = [1.0, 0.95, 0.9];
+
+        // Primary ribbon — large, flowing, central
+        const ribbon1 = createRibbon({
+            width:30, height:4, segsX:200, segsY:30,
+            colors:[mint, blue, gold],
+            opacity:0.35, yOffset:0, zOffset:-2, phaseOffset:0, speedMult:1, amplitudeMult:1
+        });
+
+        // Secondary ribbon — offset, different phase
+        const ribbon2 = createRibbon({
+            width:28, height:3, segsX:180, segsY:25,
+            colors:[blue, gold, mint],
+            opacity:0.2, yOffset:1.5, zOffset:-4, phaseOffset:2.0, speedMult:1.3, amplitudeMult:0.7
+        });
+
+        // Tertiary ribbon — subtle accent behind
+        const ribbon3 = createRibbon({
+            width:32, height:5, segsX:180, segsY:25,
+            colors:[gold, mint, blue],
+            opacity:0.12, yOffset:-1.0, zOffset:-6, phaseOffset:4.0, speedMult:0.7, amplitudeMult:1.3
+        });
+
+        const ribbons = [ribbon1, ribbon2, ribbon3];
+
+        // === FLOATING PARTICLES ===
+        const particleCount = 800;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(particleCount * 3);
+        const pCol = new Float32Array(particleCount * 3);
+        const pVel = []; // velocity data
+
+        const colorPalette = [
+            [0.55,0.88,0.72], // mint
+            [0.38,0.58,0.82], // blue
+            [0.83,0.69,0.22], // gold
+            [1.0,0.97,0.92],  // warm white
+        ];
+
+        for (let i = 0; i < particleCount; i++) {
+            pPos[i*3]   = (Math.random()-0.5) * 30;
+            pPos[i*3+1] = (Math.random()-0.5) * 16;
+            pPos[i*3+2] = (Math.random()-0.5) * 12 - 4;
+
+            const c = colorPalette[Math.floor(Math.random()*colorPalette.length)];
+            pCol[i*3]=c[0]; pCol[i*3+1]=c[1]; pCol[i*3+2]=c[2];
+
+            pVel.push({
+                vx: (Math.random()-0.5)*0.003,
+                vy: (Math.random()-0.5)*0.003 + 0.002,
+                vz: (Math.random()-0.5)*0.002,
+                baseX: pPos[i*3],
+                baseY: pPos[i*3+1],
+                baseZ: pPos[i*3+2],
+                phase: Math.random()*Math.PI*2,
+                speed: 0.2 + Math.random()*0.6,
+                radius: 0.5 + Math.random()*2.5,
+            });
+        }
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+
+        // Soft glow texture
+        const pc = document.createElement('canvas'); pc.width=64; pc.height=64;
+        const pctx = pc.getContext('2d');
+        const grad = pctx.createRadialGradient(32,32,0,32,32,32);
+        grad.addColorStop(0,'rgba(255,255,255,1)');
+        grad.addColorStop(0.15,'rgba(255,255,255,0.8)');
+        grad.addColorStop(0.5,'rgba(255,255,255,0.15)');
+        grad.addColorStop(1,'rgba(255,255,255,0)');
+        pctx.fillStyle=grad; pctx.fillRect(0,0,64,64);
+
+        const pMat = new THREE.PointsMaterial({
+            map: new THREE.CanvasTexture(pc),
+            size: 0.12,
+            sizeAttenuation: true,
+            transparent: true,
+            opacity: 0.9,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            vertexColors: true,
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        // === RESIZE ===
+        addEventListener('resize',()=>{
+            camera.aspect=innerWidth/innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(innerWidth,innerHeight);
+        });
+
+        // === ANIMATION LOOP ===
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const t = clock.getElapsedTime();
+
+            // === Animate Ribbons ===
+            ribbons.forEach(r => {
+                const pos = r.pos;
+                const halfW = r.geo.parameters.width / 2;
+                for (let i = 0; i < pos.count; i++) {
+                    const x = r.origX[i];
+                    const localY = r.origY[i]; // position within ribbon height
+
+                    // Multi-layered wave
+                    const wave1 = Math.sin(x * 0.35 + t * 0.6 * r.speedMult + r.phaseOffset) * 2.0 * r.amplitudeMult;
+                    const wave2 = Math.sin(x * 0.7 + t * 0.9 * r.speedMult + r.phaseOffset * 1.5) * 0.8 * r.amplitudeMult;
+                    const wave3 = Math.cos(x * 0.15 + t * 0.3 * r.speedMult) * 1.2 * r.amplitudeMult;
+
+                    // Mouse influence — wave warps toward cursor
+                    const mouseInfluence = Math.exp(-Math.pow((x/halfW - normX), 2) * 2) * normY * 1.5;
+
+                    const newY = wave1 + wave2 + wave3 + mouseInfluence;
+
+                    // Twist ribbon (z displacement based on cross-section position)
+                    const twist = Math.sin(x * 0.25 + t * 0.4 * r.speedMult + r.phaseOffset) * localY * 1.5;
+
+                    pos.setY(i, newY + localY * 0.3);
+                    pos.setZ(i, twist);
+                }
+                pos.needsUpdate = true;
+                r.geo.computeVertexNormals();
+            });
+
+            // === Animate Particles ===
+            const posArr = pGeo.getAttribute('position').array;
+            for (let i = 0; i < particleCount; i++) {
+                const v = pVel[i];
+                const drift = t * v.speed;
+
+                posArr[i*3]   = v.baseX + Math.sin(drift + v.phase) * v.radius + normX * 0.5;
+                posArr[i*3+1] = v.baseY + Math.cos(drift * 0.7 + v.phase) * v.radius * 0.6;
+                posArr[i*3+2] = v.baseZ + Math.sin(drift * 0.5 + v.phase * 2) * v.radius * 0.4;
+
+                // Wrap particles that drift too far
+                if (posArr[i*3+1] > 10) posArr[i*3+1] = -10;
+            }
+            pGeo.getAttribute('position').needsUpdate = true;
+
+            // === Camera Parallax ===
+            camera.position.x += (normX * 1.5 - camera.position.x) * 0.02;
+            camera.position.y += (normY * 1.0 - camera.position.y) * 0.02;
+            camera.lookAt(0, 0, -3);
+
+            renderer.render(scene, camera);
+        }
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#050505]">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Book a Consultation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: { DEFAULT: '#D4AF37', light: '#F3E5AB', dark: '#AA8C2C' },
+                        obsidian: '#050505',
+                        surface: '#121212',
+                        surface_light: '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-gray-200 font-sans antialiased overflow-x-hidden selection:bg-gold selection:text-obsidian">
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Preloader -->
+    <div class="preloader flex flex-col items-center justify-center fixed inset-0 z-[100] bg-obsidian">
+        <div class="preloader-text animated-logo-text font-serif text-3xl md:text-5xl tracking-[0.3em] uppercase select-none pointer-events-none">Lumina</div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-700 ease-in-out px-8 py-6 mix-blend-difference nav-header">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="premium_dental.html" class="font-serif text-2xl tracking-[0.15em] text-white uppercase">Lumina</a>
+            <div class="hidden md:flex gap-12 text-sm tracking-[0.2em] uppercase font-light">
+                <a href="premium_dental.html" class="nav-link hover:text-gold transition-colors duration-500">Home</a>
+                <a href="services.html" class="nav-link hover:text-gold transition-colors duration-500">Services</a>
+                <a href="technology.html" class="nav-link hover:text-gold transition-colors duration-500">Technology</a>
+                <a href="anatomy.html" class="nav-link hover:text-gold transition-colors duration-500">Anatomy</a>
+                <a href="#" class="nav-link text-gold transition-colors duration-500">Consultation</a>
+            </div>
+            <a href="#booking" class="hidden md:block text-xs tracking-[0.2em] uppercase border border-gold/50 px-6 py-3 rounded-full hover:bg-gold hover:text-obsidian transition-all duration-500">Book Now</a>
+            <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay">
+        <a href="premium_dental.html" class="mobile-nav-link">Home</a>
+        <a href="services.html" class="mobile-nav-link">Services</a>
+        <a href="technology.html" class="mobile-nav-link">Technology</a>
+        <a href="anatomy.html" class="mobile-nav-link">Anatomy</a>
+        <a href="consultation.html" class="mobile-nav-link active-link">Consultation</a>
+        <div class="mobile-nav-divider"></div>
+        <a href="#booking" class="mobile-nav-cta text-xs tracking-[0.3em] uppercase border border-gold/50 px-8 py-4 rounded-full text-gold">Book Now</a>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section class="relative h-[70vh] w-full overflow-hidden flex items-end pb-24">
+            <div class="absolute inset-0 hero-bg transform scale-[1.15]">
+                <div class="absolute inset-0 bg-obsidian/60 z-10"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent z-10"></div>
+                <img src="consultation_hero.png" class="w-full h-full object-cover opacity-60" alt="Consultation">
+            </div>
+            <div class="absolute bottom-1/3 right-1/4 w-[25rem] h-[25rem] bg-gold/5 rounded-full blur-[100px] pointer-events-none animate-float-slow mix-blend-screen z-10"></div>
+            <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full">
+                <div class="overflow-hidden mb-4">
+                    <span class="block font-sans text-[10px] md:text-xs tracking-[0.5em] uppercase text-gold hero-subtitle translate-y-full">Your Journey Begins</span>
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-light leading-[1.05] hero-title">
+                    <span class="line"><span class="word">Book</span> <span class="word">a</span></span>
+                    <span class="line"><span class="word italic text-gold">Consultation</span></span>
+                </h1>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="py-32 px-6 md:px-12 max-w-7xl mx-auto relative z-20">
+            <div class="text-center mb-24 reveal-up">
+                <span class="block text-gold text-[10px] tracking-[0.6em] uppercase mb-8">Simple Process</span>
+                <h2 class="font-serif text-5xl md:text-6xl text-white mb-6">How It <span class="italic text-gold">Works</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-32">
+                <div class="text-center reveal-up delay-100">
+                    <div class="w-20 h-20 mx-auto mb-8 border border-gold/30 rounded-full flex items-center justify-center text-gold font-serif text-3xl transition-all duration-500 hover:bg-gold hover:text-obsidian hover:scale-110">1</div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Fill the Form</h3>
+                    <p class="text-white/40 font-light text-sm leading-relaxed">Share your details and we'll get back to you within 24 hours.</p>
+                </div>
+                <div class="text-center reveal-up delay-200">
+                    <div class="w-20 h-20 mx-auto mb-8 border border-gold/30 rounded-full flex items-center justify-center text-gold font-serif text-3xl transition-all duration-500 hover:bg-gold hover:text-obsidian hover:scale-110">2</div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Meet Our Experts</h3>
+                    <p class="text-white/40 font-light text-sm leading-relaxed">Visit for a detailed examination and personalised treatment plan.</p>
+                </div>
+                <div class="text-center reveal-up delay-300">
+                    <div class="w-20 h-20 mx-auto mb-8 border border-gold/30 rounded-full flex items-center justify-center text-gold font-serif text-3xl transition-all duration-500 hover:bg-gold hover:text-obsidian hover:scale-110">3</div>
+                    <h3 class="font-serif text-2xl text-white mb-4">Start Treatment</h3>
+                    <p class="text-white/40 font-light text-sm leading-relaxed">Begin your journey to a healthier, more confident smile.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form -->
+        <section id="booking" class="py-32 px-6 relative z-20 bg-obsidian">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-0 reveal-up">
+                <!-- Left Info Panel -->
+                <div class="bg-surface_light border border-white/5 p-12 md:p-16 flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-[1px] h-full bg-gradient-to-b from-transparent via-gold/20 to-transparent"></div>
+                    <span class="text-gold text-[10px] tracking-[0.5em] uppercase mb-8">Contact Info</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-8 leading-tight">Let's Create Your <span class="italic text-gold">Smile</span></h2>
+                    <p class="text-white/50 font-light leading-relaxed mb-12">We're here to answer all your questions. Reach out and let our team guide you to the right treatment.</p>
+
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 border border-gold/20 rounded-full flex items-center justify-center text-gold text-sm flex-shrink-0">✦</div>
+                            <div><div class="text-white text-sm font-medium mb-1">Address</div><div class="text-white/40 font-light text-sm">123 Premium Avenue, Suite 500</div></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 border border-gold/20 rounded-full flex items-center justify-center text-gold text-sm flex-shrink-0">✦</div>
+                            <div><div class="text-white text-sm font-medium mb-1">Phone</div><div class="text-white/40 font-light text-sm">+1 (555) 123-4567</div></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 border border-gold/20 rounded-full flex items-center justify-center text-gold text-sm flex-shrink-0">✦</div>
+                            <div><div class="text-white text-sm font-medium mb-1">Hours</div><div class="text-white/40 font-light text-sm">Mon — Sat: 9AM — 7PM</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form -->
+                <div class="bg-surface border border-white/5 p-12 md:p-16 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+
+                    <form class="flex flex-col gap-10">
+                        <div class="relative group">
+                            <input type="text" placeholder="Full Name" class="w-full bg-transparent border-b border-white/10 py-4 text-white text-lg placeholder-white/20 focus:outline-none focus:border-transparent transition-colors duration-300 font-light z-10 relative">
+                            <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white/10"></span>
+                            <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-700 ease-out group-focus-within:w-full z-20"></span>
+                        </div>
+                        <div class="relative group">
+                            <input type="email" placeholder="Email Address" class="w-full bg-transparent border-b border-white/10 py-4 text-white text-lg placeholder-white/20 focus:outline-none focus:border-transparent transition-colors duration-300 font-light z-10 relative">
+                            <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white/10"></span>
+                            <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-700 ease-out group-focus-within:w-full z-20"></span>
+                        </div>
+                        <div class="relative group">
+                            <input type="tel" placeholder="Phone Number" class="w-full bg-transparent border-b border-white/10 py-4 text-white text-lg placeholder-white/20 focus:outline-none focus:border-transparent transition-colors duration-300 font-light z-10 relative">
+                            <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white/10"></span>
+                            <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-700 ease-out group-focus-within:w-full z-20"></span>
+                        </div>
+                        <div class="relative group">
+                            <select class="w-full bg-transparent border-b border-white/10 py-4 text-white/20 text-lg focus:outline-none focus:border-transparent transition-colors duration-300 font-light z-10 relative appearance-none" style="background: transparent;">
+                                <option value="" class="bg-surface text-white/40">Select Service</option>
+                                <option value="veneers" class="bg-surface text-white">Porcelain Veneers</option>
+                                <option value="whitening" class="bg-surface text-white">Teeth Whitening</option>
+                                <option value="implants" class="bg-surface text-white">Dental Implants</option>
+                                <option value="aligners" class="bg-surface text-white">Clear Aligners</option>
+                                <option value="crowns" class="bg-surface text-white">Crowns & Bridges</option>
+                                <option value="rootcanal" class="bg-surface text-white">Root Canal</option>
+                                <option value="general" class="bg-surface text-white">General Checkup</option>
+                            </select>
+                            <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white/10"></span>
+                            <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-700 ease-out group-focus-within:w-full z-20"></span>
+                        </div>
+                        <div class="relative group">
+                            <textarea placeholder="Tell us about your concerns..." rows="3" class="w-full bg-transparent border-b border-white/10 py-4 text-white text-lg placeholder-white/20 focus:outline-none focus:border-transparent transition-colors duration-300 font-light z-10 relative resize-none"></textarea>
+                            <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white/10"></span>
+                            <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-700 ease-out group-focus-within:w-full z-20"></span>
+                        </div>
+                        <button type="button" class="mt-4 w-full bg-gold text-obsidian font-medium uppercase tracking-[0.3em] text-xs py-6 hover:bg-white transition-colors duration-500 rounded-sm">
+                            Request Consultation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-obsidian py-20 border-t border-white/5 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="font-serif text-3xl text-white tracking-[0.2em] uppercase select-none pointer-events-none">Lumina</div>
+            <div class="flex gap-12 text-xs font-light text-white/40 tracking-[0.2em] uppercase">
+                <a href="premium_dental.html" class="hover:text-gold transition-colors duration-300">Home</a>
+                <a href="services.html" class="hover:text-gold transition-colors duration-300">Services</a>
+                <a href="#" class="hover:text-gold transition-colors duration-300">Contact</a>
+            </div>
+            <div class="text-white/20 text-xs font-light tracking-[0.1em]">© 2026 Lumina. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2, outlineX = mouseX, outlineY = mouseY;
+        window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`; });
+        function animateCursor() { outlineX += (mouseX - outlineX) * 0.15; outlineY += (mouseY - outlineY) * 0.15; cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`; requestAnimationFrame(animateCursor); }
+        animateCursor();
+        document.querySelectorAll('a, button, input, select, textarea').forEach(el => { el.addEventListener('mouseenter', () => { cursorOutline.classList.add('hover'); cursorDot.classList.add('hover'); }); el.addEventListener('mouseleave', () => { cursorOutline.classList.remove('hover'); cursorDot.classList.remove('hover'); }); });
+
+        window.addEventListener('load', () => {
+            const preloader = document.querySelector('.preloader');
+            setTimeout(() => {
+                preloader.style.transform = 'translateY(-100%)';
+                preloader.style.transition = 'transform 1.2s cubic-bezier(0.77, 0, 0.175, 1)';
+                setTimeout(() => {
+                    const bg = document.querySelector('.hero-bg'); if(bg) bg.classList.add('animate-bg');
+                    const sub = document.querySelector('.hero-subtitle'); if(sub) sub.classList.add('animate-reveal');
+                    document.querySelectorAll('.hero-title .word').forEach((w,i) => setTimeout(() => w.classList.add('animate-word'), i*120));
+                }, 600);
+            }, 2500);
+        });
+
+        const observer = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('is-visible'); }); }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const s = window.scrollY, h = document.querySelector('.nav-header');
+            if(s > 50) { h.classList.add('bg-obsidian/90','backdrop-blur-lg','py-4','border-b','border-white/5'); h.classList.remove('py-6','mix-blend-difference'); }
+            else { h.classList.remove('bg-obsidian/90','backdrop-blur-lg','py-4','border-b','border-white/5'); h.classList.add('py-6','mix-blend-difference'); }
+        });
+
+        const hamburger = document.querySelector('.hamburger');
+        const mobileNav = document.querySelector('.mobile-nav-overlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('open');
+            document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+        });
+    </script>
+</body>
+</html>

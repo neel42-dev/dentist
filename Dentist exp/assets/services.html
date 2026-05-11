@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#050505]">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Our Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: { DEFAULT: '#D4AF37', light: '#F3E5AB', dark: '#AA8C2C' },
+                        obsidian: '#050505',
+                        surface: '#121212',
+                        surface_light: '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-gray-200 font-sans antialiased overflow-x-hidden selection:bg-gold selection:text-obsidian">
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Page Transition -->
+    <div class="page-transition fixed inset-0 z-[100] bg-obsidian origin-top"></div>
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-700 ease-in-out px-8 py-6 mix-blend-difference nav-header">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="premium_dental.html" class="font-serif text-2xl tracking-[0.15em] text-white uppercase">Lumina</a>
+            <div class="hidden md:flex gap-12 text-sm tracking-[0.2em] uppercase font-light">
+                <a href="premium_dental.html" class="nav-link hover:text-gold transition-colors duration-500">Home</a>
+                <a href="#" class="nav-link text-gold transition-colors duration-500">Services</a>
+                <a href="technology.html" class="nav-link hover:text-gold transition-colors duration-500">Technology</a>
+                <a href="anatomy.html" class="nav-link hover:text-gold transition-colors duration-500">Anatomy</a>
+                <a href="consultation.html" class="nav-link hover:text-gold transition-colors duration-500">Consultation</a>
+            </div>
+            <a href="consultation.html" class="hidden md:block text-xs tracking-[0.2em] uppercase border border-gold/50 px-6 py-3 rounded-full hover:bg-gold hover:text-obsidian transition-all duration-500">Book Consultation</a>
+            <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay">
+        <a href="premium_dental.html" class="mobile-nav-link">Home</a>
+        <a href="services.html" class="mobile-nav-link active-link">Services</a>
+        <a href="technology.html" class="mobile-nav-link">Technology</a>
+        <a href="anatomy.html" class="mobile-nav-link">Anatomy</a>
+        <a href="consultation.html" class="mobile-nav-link">Consultation</a>
+        <div class="mobile-nav-divider"></div>
+        <a href="consultation.html" class="mobile-nav-cta text-xs tracking-[0.3em] uppercase border border-gold/50 px-8 py-4 rounded-full text-gold">Book Now</a>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section class="relative h-[70vh] w-full overflow-hidden flex items-end pb-24">
+            <div class="absolute inset-0 hero-bg transform scale-[1.15]">
+                <div class="absolute inset-0 bg-obsidian/60 z-10"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent z-10"></div>
+                <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?q=80&w=2069&auto=format&fit=crop" class="w-full h-full object-cover opacity-60" alt="Services">
+            </div>
+            <div class="absolute top-1/3 left-1/4 w-[25rem] h-[25rem] bg-gold/5 rounded-full blur-[100px] pointer-events-none animate-float-slow mix-blend-screen z-10"></div>
+            <div class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full">
+                <div class="overflow-hidden mb-4">
+                    <span class="block font-sans text-[10px] md:text-xs tracking-[0.5em] uppercase text-gold hero-subtitle translate-y-full">What We Offer</span>
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-light leading-[1.05] hero-title">
+                    <span class="line"><span class="word">Our</span> <span class="word italic text-gold">Services</span></span>
+                </h1>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="py-32 px-6 md:px-12 max-w-7xl mx-auto relative z-20">
+
+            <!-- Service 1: Porcelain Veneers -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 mb-1 reveal-up">
+                <div class="relative overflow-hidden aspect-square md:aspect-auto group">
+                    <div class="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                    <img src="porcelain_veneers.png" class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out" alt="Porcelain Veneers">
+                </div>
+                <div class="bg-surface border border-white/5 p-12 md:p-16 flex flex-col justify-center">
+                    <span class="text-gold text-xs tracking-[0.4em] uppercase mb-6">01</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">Porcelain Veneers</h2>
+                    <p class="text-white/50 font-light leading-relaxed mb-8">Ultra-thin shells of premium porcelain custom-crafted to cover the front surface of your teeth. Get a flawless, natural-looking smile that lasts for years.</p>
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Natural Look</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Stain Resistant</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Long Lasting</span>
+                    </div>
+                    <a href="consultation.html" class="group/btn flex items-center gap-6 text-xs uppercase tracking-[0.3em] text-gold hover:text-white transition-colors duration-500">
+                        Book Now <span class="w-12 h-[1px] bg-gold group-hover/btn:w-20 group-hover/btn:bg-white transition-all duration-500 block"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 2: Teeth Whitening -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 mb-1 reveal-up">
+                <div class="bg-surface border border-white/5 p-12 md:p-16 flex flex-col justify-center order-2 md:order-1">
+                    <span class="text-gold text-xs tracking-[0.4em] uppercase mb-6">02</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">Teeth Whitening</h2>
+                    <p class="text-white/50 font-light leading-relaxed mb-8">Professional-grade whitening treatments that brighten your smile by several shades in just one visit. Safe, effective, and long-lasting results.</p>
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Quick Results</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Pain-Free</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Safe</span>
+                    </div>
+                    <a href="consultation.html" class="group/btn flex items-center gap-6 text-xs uppercase tracking-[0.3em] text-gold hover:text-white transition-colors duration-500">
+                        Book Now <span class="w-12 h-[1px] bg-gold group-hover/btn:w-20 group-hover/btn:bg-white transition-all duration-500 block"></span>
+                    </a>
+                </div>
+                <div class="relative overflow-hidden aspect-square md:aspect-auto group order-1 md:order-2">
+                    <div class="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                    <img src="teeth_whitening.png" class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out" alt="Teeth Whitening">
+                </div>
+            </div>
+
+            <!-- Service 3: Dental Implants -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 mb-1 reveal-up">
+                <div class="relative overflow-hidden aspect-square md:aspect-auto group">
+                    <div class="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                    <img src="dental_implants.png" class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out" alt="Dental Implants">
+                </div>
+                <div class="bg-surface border border-white/5 p-12 md:p-16 flex flex-col justify-center">
+                    <span class="text-gold text-xs tracking-[0.4em] uppercase mb-6">03</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">Dental Implants</h2>
+                    <p class="text-white/50 font-light leading-relaxed mb-8">Permanent tooth replacement using titanium posts and custom ceramic crowns. The gold standard for restoring missing teeth with natural feel and function.</p>
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Permanent</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">3D Guided</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Natural Feel</span>
+                    </div>
+                    <a href="consultation.html" class="group/btn flex items-center gap-6 text-xs uppercase tracking-[0.3em] text-gold hover:text-white transition-colors duration-500">
+                        Book Now <span class="w-12 h-[1px] bg-gold group-hover/btn:w-20 group-hover/btn:bg-white transition-all duration-500 block"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 4: Clear Aligners -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 mb-1 reveal-up">
+                <div class="bg-surface border border-white/5 p-12 md:p-16 flex flex-col justify-center order-2 md:order-1">
+                    <span class="text-gold text-xs tracking-[0.4em] uppercase mb-6">04</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">Clear Aligners</h2>
+                    <p class="text-white/50 font-light leading-relaxed mb-8">Invisible, removable aligners that straighten your teeth without metal braces. Digitally planned for precise, comfortable, and fast results.</p>
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Invisible</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Removable</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Digital Plan</span>
+                    </div>
+                    <a href="consultation.html" class="group/btn flex items-center gap-6 text-xs uppercase tracking-[0.3em] text-gold hover:text-white transition-colors duration-500">
+                        Book Now <span class="w-12 h-[1px] bg-gold group-hover/btn:w-20 group-hover/btn:bg-white transition-all duration-500 block"></span>
+                    </a>
+                </div>
+                <div class="relative overflow-hidden aspect-square md:aspect-auto group order-1 md:order-2">
+                    <div class="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                    <img src="clear_aligners.png" class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out" alt="Clear Aligners">
+                </div>
+            </div>
+
+            <!-- Service 5: Crowns & Bridges -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 mb-1 reveal-up">
+                <div class="relative overflow-hidden aspect-square md:aspect-auto group">
+                    <div class="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                    <img src="dental_crowns.png" class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out" alt="Crowns and Bridges">
+                </div>
+                <div class="bg-surface border border-white/5 p-12 md:p-16 flex flex-col justify-center">
+                    <span class="text-gold text-xs tracking-[0.4em] uppercase mb-6">05</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">Crowns & Bridges</h2>
+                    <p class="text-white/50 font-light leading-relaxed mb-8">Custom-made porcelain crowns and bridges that restore damaged or missing teeth. Perfectly matched to your natural tooth colour for a seamless smile.</p>
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Custom Fit</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Durable</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Colour Match</span>
+                    </div>
+                    <a href="consultation.html" class="group/btn flex items-center gap-6 text-xs uppercase tracking-[0.3em] text-gold hover:text-white transition-colors duration-500">
+                        Book Now <span class="w-12 h-[1px] bg-gold group-hover/btn:w-20 group-hover/btn:bg-white transition-all duration-500 block"></span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Service 6: Root Canal -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-0 reveal-up">
+                <div class="bg-surface border border-white/5 p-12 md:p-16 flex flex-col justify-center order-2 md:order-1">
+                    <span class="text-gold text-xs tracking-[0.4em] uppercase mb-6">06</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">Root Canal Treatment</h2>
+                    <p class="text-white/50 font-light leading-relaxed mb-8">Advanced, pain-free root canal therapy using precision microscopy. We save your natural tooth while eliminating infection and discomfort completely.</p>
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Pain-Free</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Microscope-Guided</span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase border border-white/10 px-4 py-2 text-white/40">Same Day</span>
+                    </div>
+                    <a href="consultation.html" class="group/btn flex items-center gap-6 text-xs uppercase tracking-[0.3em] text-gold hover:text-white transition-colors duration-500">
+                        Book Now <span class="w-12 h-[1px] bg-gold group-hover/btn:w-20 group-hover/btn:bg-white transition-all duration-500 block"></span>
+                    </a>
+                </div>
+                <div class="relative overflow-hidden aspect-square md:aspect-auto group order-1 md:order-2">
+                    <div class="absolute inset-0 bg-obsidian/20 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                    <img src="root_canal.png" class="w-full h-full object-cover transform scale-105 group-hover:scale-110 transition-transform duration-[1.5s] ease-out" alt="Root Canal">
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-40 px-6 relative z-20 bg-obsidian">
+            <div class="max-w-4xl mx-auto text-center reveal-scale">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] bg-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+                <span class="block text-gold text-[10px] tracking-[0.6em] uppercase mb-10">Ready to Start?</span>
+                <h2 class="font-serif text-5xl md:text-7xl text-white mb-8 leading-tight">Get Your <span class="italic text-gold">Perfect Smile</span></h2>
+                <p class="font-sans text-white/50 mb-12 max-w-xl mx-auto font-light text-lg">Book a consultation today and let our expert team create a personalised treatment plan just for you.</p>
+                <a href="consultation.html" class="inline-block bg-gold text-obsidian font-medium uppercase tracking-[0.3em] text-xs px-16 py-6 hover:bg-white transition-colors duration-500">Book Consultation</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-obsidian py-20 border-t border-white/5 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="font-serif text-3xl text-white tracking-[0.2em] uppercase select-none pointer-events-none">Lumina</div>
+            <div class="flex gap-12 text-xs font-light text-white/40 tracking-[0.2em] uppercase">
+                <a href="premium_dental.html" class="hover:text-gold transition-colors duration-300">Home</a>
+                <a href="consultation.html" class="hover:text-gold transition-colors duration-300">Consultation</a>
+                <a href="#" class="hover:text-gold transition-colors duration-300">Contact</a>
+            </div>
+            <div class="text-white/20 text-xs font-light tracking-[0.1em]">© 2026 Lumina. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        let mouseX = window.innerWidth/2, mouseY = window.innerHeight/2, outlineX = mouseX, outlineY = mouseY;
+        window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`; });
+        function animateCursor() { outlineX += (mouseX - outlineX) * 0.15; outlineY += (mouseY - outlineY) * 0.15; cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`; requestAnimationFrame(animateCursor); }
+        animateCursor();
+        document.querySelectorAll('a, button, input').forEach(el => { el.addEventListener('mouseenter', () => { cursorOutline.classList.add('hover'); cursorDot.classList.add('hover'); }); el.addEventListener('mouseleave', () => { cursorOutline.classList.remove('hover'); cursorDot.classList.remove('hover'); }); });
+
+        window.addEventListener('load', () => {
+            const transition = document.querySelector('.page-transition');
+            setTimeout(() => {
+                transition.style.transform = 'scaleY(0)';
+                transition.style.transition = 'transform 1s cubic-bezier(0.77, 0, 0.175, 1)';
+                setTimeout(() => {
+                    const bg = document.querySelector('.hero-bg'); if(bg) bg.classList.add('animate-bg');
+                    const sub = document.querySelector('.hero-subtitle'); if(sub) sub.classList.add('animate-reveal');
+                    document.querySelectorAll('.hero-title .word').forEach((w,i) => setTimeout(() => w.classList.add('animate-word'), i*100));
+                }, 400);
+            }, 200);
+        });
+
+        const observer = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('is-visible'); }); }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const s = window.scrollY, h = document.querySelector('.nav-header');
+            if(s > 50) { h.classList.add('bg-obsidian/90','backdrop-blur-lg','py-4','border-b','border-white/5'); h.classList.remove('py-6','mix-blend-difference'); }
+            else { h.classList.remove('bg-obsidian/90','backdrop-blur-lg','py-4','border-b','border-white/5'); h.classList.add('py-6','mix-blend-difference'); }
+        });
+
+        const hamburger = document.querySelector('.hamburger');
+        const mobileNav = document.querySelector('.mobile-nav-overlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('open');
+            document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+        });
+    </script>
+</body>
+</html>

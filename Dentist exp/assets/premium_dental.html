@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#050505]">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina | Haute Dental Couture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            light: '#F3E5AB',
+                            dark: '#AA8C2C',
+                        },
+                        obsidian: '#050505',
+                        surface: '#121212',
+                        surface_light: '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-gray-200 font-sans antialiased overflow-x-hidden selection:bg-gold selection:text-obsidian custom-cursor-active">
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Preloader -->
+    <div class="preloader flex flex-col items-center justify-center fixed inset-0 z-[100] bg-obsidian">
+        <div class="preloader-text animated-logo-text font-serif text-3xl md:text-5xl tracking-[0.3em] uppercase select-none pointer-events-none">Lumina</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-700 ease-in-out px-8 py-6 mix-blend-difference nav-header">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl tracking-[0.15em] text-white uppercase logo-anim">Lumina</a>
+            <div class="hidden md:flex gap-12 text-sm tracking-[0.2em] uppercase font-light">
+                <a href="#expertise" class="nav-link hover:text-gold transition-colors duration-500">Expertise</a>
+                <a href="services.html" class="nav-link hover:text-gold transition-colors duration-500">Services</a>
+                <a href="technology.html" class="nav-link hover:text-gold transition-colors duration-500">Technology</a>
+                <a href="anatomy.html" class="nav-link hover:text-gold transition-colors duration-500">Anatomy</a>
+                <a href="consultation.html" class="nav-link hover:text-gold transition-colors duration-500">Consultation</a>
+            </div>
+            <a href="consultation.html" class="hidden md:block text-xs tracking-[0.2em] uppercase border border-gold/50 px-6 py-3 rounded-full hover:bg-gold hover:text-obsidian transition-all duration-500 reserve-btn">Book Consultation</a>
+            <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay">
+        <a href="premium_dental.html" class="mobile-nav-link active-link">Home</a>
+        <a href="services.html" class="mobile-nav-link">Services</a>
+        <a href="technology.html" class="mobile-nav-link">Technology</a>
+        <a href="anatomy.html" class="mobile-nav-link">Anatomy</a>
+        <a href="consultation.html" class="mobile-nav-link">Consultation</a>
+        <div class="mobile-nav-divider"></div>
+        <a href="consultation.html" class="mobile-nav-cta text-xs tracking-[0.3em] uppercase border border-gold/50 px-8 py-4 rounded-full text-gold">Book Now</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+            <!-- Background with Parallax -->
+            <div class="absolute inset-0 w-full h-full hero-bg transform scale-[1.15]">
+                <div class="absolute inset-0 bg-obsidian/40 z-10"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-obsidian/20 to-obsidian z-10"></div>
+                <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-70" alt="Luxury Dental Clinic">
+            </div>
+
+            <!-- Hero Content -->
+            <div class="relative z-20 text-center flex flex-col items-center px-4 max-w-5xl mx-auto mt-20">
+                <div class="overflow-hidden mb-6">
+                    <span class="block font-sans text-[10px] md:text-xs tracking-[0.5em] uppercase text-gold hero-subtitle translate-y-full">The Pinnacle of Aesthetics</span>
+                </div>
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-light leading-[1.05] mb-8 hero-title">
+                    <span class="line"><span class="word">Masterpieces</span></span>
+                    <span class="line"><span class="word italic text-gold">Sculpted</span> <span class="word">in</span> <span class="word">Enamel</span></span>
+                </h1>
+                <div class="overflow-hidden mt-12">
+                    <div class="hero-scroll-indicator flex flex-col items-center gap-4 opacity-0">
+                        <span class="text-[9px] uppercase tracking-[0.4em] text-white/40">Discover</span>
+                        <div class="w-[1px] h-20 bg-white/10 relative overflow-hidden">
+                            <div class="w-full h-full bg-gold absolute top-0 left-0 scroll-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Floating light orbs -->
+            <div class="absolute top-1/4 left-1/4 w-[30rem] h-[30rem] bg-gold/5 rounded-full blur-[100px] pointer-events-none animate-float-slow mix-blend-screen z-10"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[40rem] h-[40rem] bg-white/5 rounded-full blur-[120px] pointer-events-none animate-float-slower mix-blend-screen z-10"></div>
+        </section>
+
+        <!-- Marquee -->
+        <div class="w-full bg-surface border-y border-white/5 py-8 overflow-hidden flex relative z-20">
+            <div class="marquee-content flex gap-16 items-center whitespace-nowrap text-white/20 font-serif italic text-3xl md:text-4xl tracking-widest">
+                <span>Veneers</span> <span class="text-gold/50 text-sm">✦</span>
+                <span>Implants</span> <span class="text-gold/50 text-sm">✦</span>
+                <span>Whitening</span> <span class="text-gold/50 text-sm">✦</span>
+                <span>Aligners</span> <span class="text-gold/50 text-sm">✦</span>
+                <span>Restoration</span> <span class="text-gold/50 text-sm">✦</span>
+                <span>Veneers</span> <span class="text-gold/50 text-sm">✦</span>
+                <span>Implants</span> <span class="text-gold/50 text-sm">✦</span>
+                <span>Whitening</span> <span class="text-gold/50 text-sm">✦</span>
+                <span>Aligners</span> <span class="text-gold/50 text-sm">✦</span>
+                <span>Restoration</span> <span class="text-gold/50 text-sm">✦</span>
+            </div>
+        </div>
+
+        <!-- Expertise Section -->
+        <section id="expertise" class="py-40 px-6 md:px-12 max-w-7xl mx-auto relative z-20">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 gap-12 reveal-up">
+                <div class="max-w-2xl">
+                    <h2 class="font-serif text-5xl md:text-7xl text-white mb-8 leading-tight">Expert Dental <br/><span class="italic text-gold">Care</span></h2>
+                    <p class="font-sans text-white/50 font-light leading-relaxed text-lg">We provide high-quality dental treatments tailored to your needs. From routine checkups to advanced cosmetic procedures, we ensure your smile is always healthy and beautiful.</p>
+                </div>
+                <a href="#" class="group flex items-center gap-6 text-xs uppercase tracking-[0.3em] text-gold hover:text-white transition-colors duration-500 mb-2">
+                    View Portfolio
+                    <span class="w-16 h-[1px] bg-gold group-hover:w-24 group-hover:bg-white transition-all duration-500 block"></span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="service-card group cursor-pointer reveal-up delay-100">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-8">
+                        <div class="absolute inset-0 bg-obsidian/30 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                        <img src="porcelain_veneers.png" class="w-full h-full object-cover transform scale-105 transition-transform duration-1000 ease-out" alt="Porcelain Veneers">
+                        <div class="absolute bottom-0 left-0 p-8 z-20 translate-y-6 group-hover:translate-y-0 transition-transform duration-700 ease-out">
+                            <div class="text-gold text-xs tracking-[0.4em] mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">01</div>
+                            <h3 class="font-serif text-4xl text-white leading-tight">Porcelain<br/>Veneers</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card group cursor-pointer reveal-up delay-200 md:translate-y-16">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-8">
+                        <div class="absolute inset-0 bg-obsidian/30 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover transform scale-105 transition-transform duration-1000 ease-out" alt="Implantology">
+                        <div class="absolute bottom-0 left-0 p-8 z-20 translate-y-6 group-hover:translate-y-0 transition-transform duration-700 ease-out">
+                            <div class="text-gold text-xs tracking-[0.4em] mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">02</div>
+                            <h3 class="font-serif text-4xl text-white leading-tight">Bespoke<br/>Implants</h3>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card group cursor-pointer reveal-up delay-300 md:translate-y-32">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-8">
+                        <div class="absolute inset-0 bg-obsidian/30 group-hover:bg-transparent transition-colors duration-700 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transform scale-105 transition-transform duration-1000 ease-out" alt="Aesthetics">
+                        <div class="absolute bottom-0 left-0 p-8 z-20 translate-y-6 group-hover:translate-y-0 transition-transform duration-700 ease-out">
+                            <div class="text-gold text-xs tracking-[0.4em] mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-700 delay-100">03</div>
+                            <h3 class="font-serif text-4xl text-white leading-tight">Invisible<br/>Alignment</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cinematic Section -->
+        <section id="experience" class="py-40 mt-20 relative flex items-center justify-center min-h-screen overflow-hidden">
+            <div class="absolute inset-0 bg-obsidian z-0"></div>
+            <div class="absolute inset-0 z-10 opacity-30">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian z-10"></div>
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop" class="w-full h-full object-cover parallax-img scale-110" alt="Clinic Interior">
+            </div>
+            
+            <div class="relative z-20 text-center max-w-5xl px-6 reveal-scale">
+                <span class="block text-gold text-[10px] tracking-[0.6em] uppercase mb-10">Our Clinic</span>
+                <h2 class="font-serif text-5xl md:text-8xl text-white leading-[1.1] mb-12">
+                    Relaxing <br/><span class="italic text-gold/90">Environment</span>
+                </h2>
+                <p class="font-sans text-white/60 font-light text-lg md:text-xl leading-relaxed mb-16 max-w-2xl mx-auto">Experience pain-free dentistry in our comfortable and modern clinic. We focus on making your visit as relaxing and stress-free as possible.</p>
+                <button class="magnetic-btn border border-gold/40 rounded-full px-12 py-6 uppercase tracking-[0.3em] text-xs hover:bg-gold hover:text-obsidian transition-all duration-500">
+                    <span class="relative z-10">Take the Tour</span>
+                </button>
+            </div>
+        </section>
+        
+        <!-- Call to Action -->
+        <section id="reserve" class="py-40 px-6 relative z-20 bg-obsidian">
+            <div class="max-w-6xl mx-auto bg-surface border border-white/5 rounded-[2rem] p-12 md:p-32 text-center relative overflow-hidden reveal-up">
+                <!-- Decorative glowing lines -->
+                <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+                
+                <h2 class="font-serif text-5xl md:text-7xl text-white mb-8 leading-tight">Begin Your <br/><span class="italic text-gold">Transformation</span></h2>
+                <p class="font-sans text-white/50 mb-16 max-w-xl mx-auto font-light text-lg">Schedule a private consultation with our master ceramists and expert clinicians.</p>
+                
+                <form class="max-w-xl mx-auto flex flex-col gap-10">
+                    <div class="relative group">
+                        <input type="text" placeholder="Full Name" class="w-full bg-transparent border-b border-white/10 py-4 text-white text-lg placeholder-white/20 focus:outline-none focus:border-transparent transition-colors duration-300 font-light z-10 relative">
+                        <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white/10"></span>
+                        <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-700 ease-out group-focus-within:w-full z-20"></span>
+                    </div>
+                    <div class="relative group">
+                        <input type="email" placeholder="Email Address" class="w-full bg-transparent border-b border-white/10 py-4 text-white text-lg placeholder-white/20 focus:outline-none focus:border-transparent transition-colors duration-300 font-light z-10 relative">
+                        <span class="absolute bottom-0 left-0 w-full h-[1px] bg-white/10"></span>
+                        <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold transition-all duration-700 ease-out group-focus-within:w-full z-20"></span>
+                    </div>
+                    <button type="button" class="mt-8 w-full bg-gold text-obsidian font-medium uppercase tracking-[0.3em] text-xs py-6 hover:bg-white transition-colors duration-500 rounded-sm">
+                        Request Invitation
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-obsidian py-20 border-t border-white/5 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="font-serif text-3xl text-white tracking-[0.2em] uppercase select-none pointer-events-none">Lumina</div>
+            <div class="flex gap-12 text-xs font-light text-white/40 tracking-[0.2em] uppercase">
+                <a href="#" class="hover:text-gold transition-colors duration-300">Instagram</a>
+                <a href="#" class="hover:text-gold transition-colors duration-300">Journal</a>
+                <a href="#" class="hover:text-gold transition-colors duration-300">Contact</a>
+            </div>
+            <div class="text-white/20 text-xs font-light tracking-[0.1em]">
+                © 2026 Lumina. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let outlineX = mouseX;
+        let outlineY = mouseY;
+        
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+        });
+
+        // Smooth outline follow
+        function animateCursor() {
+            let distX = mouseX - outlineX;
+            let distY = mouseY - outlineY;
+            
+            outlineX = outlineX + (distX * 0.15);
+            outlineY = outlineY + (distY * 0.15);
+            
+            cursorOutline.style.transform = `translate(${outlineX}px, ${outlineY}px)`;
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        document.querySelectorAll('a, button, .service-card, input').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.classList.add('hover');
+                cursorDot.classList.add('hover');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.classList.remove('hover');
+                cursorDot.classList.remove('hover');
+            });
+        });
+
+        // Preloader Animation
+        window.addEventListener('load', () => {
+            const preloader = document.querySelector('.preloader');
+            
+            // Give the logo animation some time to shine
+            setTimeout(() => {
+                preloader.style.transform = 'translateY(-100%)';
+                preloader.style.transition = 'transform 1.2s cubic-bezier(0.77, 0, 0.175, 1)';
+                
+                // Trigger Hero Animations
+                setTimeout(() => {
+                    document.querySelector('.hero-bg').classList.add('animate-bg');
+                    document.querySelector('.hero-subtitle').classList.add('animate-reveal');
+                    document.querySelectorAll('.hero-title .word').forEach((word, index) => {
+                        setTimeout(() => word.classList.add('animate-word'), index * 120);
+                    });
+                    document.querySelector('.hero-scroll-indicator').classList.add('animate-fade-in');
+                }, 600);
+                
+            }, 2500); // Increased time to let the new animation play
+        });
+
+        // Scroll Animations (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up, .reveal-scale').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Magnetic Button Effect
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0px, 0px)';
+            });
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            document.querySelectorAll('.parallax-img').forEach(img => {
+                const speed = 0.3;
+                img.style.transform = `translateY(${scrolled * speed}px) scale(1.1)`;
+            });
+            
+            // Header hide/show based on scroll direction
+            const header = document.querySelector('.nav-header');
+            if (scrolled > 50) {
+                header.classList.add('bg-obsidian/90', 'backdrop-blur-lg', 'py-4', 'border-b', 'border-white/5');
+                header.classList.remove('py-6', 'mix-blend-difference');
+            } else {
+                header.classList.remove('bg-obsidian/90', 'backdrop-blur-lg', 'py-4', 'border-b', 'border-white/5');
+                header.classList.add('py-6', 'mix-blend-difference');
+            }
+        });
+
+        // Image Parallax within Cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            const img = card.querySelector('img');
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                
+                img.style.transform = `scale(1.15) translate(${x * 20}px, ${y * 20}px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                img.style.transform = 'scale(1.05) translate(0px, 0px)';
+            });
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileNav = document.querySelector('.mobile-nav-overlay');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileNav.classList.toggle('open');
+            document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+        });
+    </script>
+</body>
+</html>

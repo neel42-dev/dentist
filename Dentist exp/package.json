@@ -1,0 +1,9 @@
+{
+  "name": "lumina-dental",
+  "version": "1.0.0",
+  "description": "Lumina Haute Dental Couture Website",
+  "scripts": {
+    "dev": "npx serve . -l 3000 --cors",
+    "start": "npx serve . -l 3000 --cors"
+  }
+}
